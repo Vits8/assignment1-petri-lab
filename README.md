@@ -12,10 +12,10 @@ javac -d out src/*.java
 java -cp out Main
 java -cp out PetriTests
 
-3. Screenshots
+##3. Screenshots
 Main output: docs/tests1...test4.png
 
-Tests output: 
+Tests output: docs/testsPetriTest.png
 
 4. Questions and a bug I fixed
 Why no setters for species, energy, and generation; A microbe's species shouldn't change after it is created. Energy should only change when the microbe eats, lives a tick, or divides, otherwise someone could just set energy to 100 anytime and break the simulation. Generation also only increases when a microbe divides, so setting it manually doesn't make sense.
