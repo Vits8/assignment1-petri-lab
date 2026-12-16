@@ -11,3 +11,18 @@ Open the terminal in the project folder and run:
 javac -d out src/*.java
 java -cp out Main
 java -cp out PetriTests
+
+3. Screenshots
+Main output: docs/tests1...test4.png
+
+Tests output: 
+
+4. Questions and a bug I fixed
+Why no setters for species, energy, and generation; A microbe's species shouldn't change after it is created. Energy should only change when the microbe eats, lives a tick, or divides, otherwise someone could just set energy to 100 anytime and break the simulation. Generation also only increases when a microbe divides, so setting it manually doesn't make sense.
+
+Why save before = count in tick(); When microbes divide during a tick, the new daughter microbes get added to the end of the array (at index before and higher). Saving before makes sure we only loop over the microbes that were already in the dish at the start of the tick, so newborn microbes wait until the next tick to act. Same logic in minecraft entity.
+
+One bug I met and fixed: At first I wrote energy = energy + food inside eat(). When I tested passing a huge number like Integer.MAX_VALUE, int overflowed into a negative number instead of capping at 100. I fixed it by checking if (food >= 100 - energy) energy = 100; before adding.
+
+5. AI use
+claude as additional teacher who explain but never does readymade code 
